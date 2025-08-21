@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Test Image</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            margin: 10px 0;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .face-canvas {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        .face-canvas canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Image Generator</h1>
+    <p>Generate simple test images with face-like patterns for testing the face recognition engine.</p>
+    
+    <button id="singleFaceBtn">Generate Single Face</button>
+    <button id="multipleFacesBtn">Generate Multiple Faces</button>
+    <button id="noFaceBtn">Generate No Face Image</button>
+    <button id="clearBtn">Clear All</button>
+    
+    <div id="canvasContainer"></div>
+    
+    <script src="create-test-image.js"></script>
+</body>
+</html>

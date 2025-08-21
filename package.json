@@ -1,0 +1,35 @@
+{
+  "name": "face-finder-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension for finding similar faces in web page images",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run download-models && webpack --mode=production",
+    "dev": "npm run download-models && webpack --mode=development --watch",
+    "clean": "rm -rf dist",
+    "download-models": "node scripts/download-models.js",
+    "test-face-engine": "echo 'Face engine tests should be run in browser console'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "face-recognition",
+    "image-search"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.10.0",
+    "@tensorflow/tfjs-backend-cpu": "^4.22.0",
+    "@tensorflow/tfjs-backend-webgl": "^4.10.0",
+    "face-api.js": "^0.22.2"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.8.0",
+    "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.5.0",
+    "style-loader": "^3.3.0",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0"
+  }
+}

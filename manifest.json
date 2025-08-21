@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Face Finder Extension",
+  "version": "1.0.0",
+  "description": "Find similar faces across images on web pages using local face recognition",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "dist/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "dist/popup.html",
+    "default_title": "Face Finder",
+    "default_icon": {
+      "16": "dist/assets/icon16.png",
+      "32": "dist/assets/icon32.png",
+      "48": "dist/assets/icon48.png",
+      "128": "dist/assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "dist/assets/icon16.png",
+    "32": "dist/assets/icon32.png",
+    "48": "dist/assets/icon48.png",
+    "128": "dist/assets/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "dist/*",
+        "dist/models/*",
+        "dist/test/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
